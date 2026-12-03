@@ -1,0 +1,14 @@
+# Development-only settings: hot reload for backend and frontend.
+# Docker Compose merges this file automatically on `docker compose up`.
+# To run without it: docker compose -f docker-compose.yml up
+services:
+  backend:
+    command: ["sh", "scripts/start.sh", "--reload", "--reload-dir", "app"]
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    volumes:
+      - ./frontend:/app
+      # Keep the container's Linux node_modules instead of the host's.
+      - /app/node_modules
