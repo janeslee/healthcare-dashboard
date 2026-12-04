@@ -1,7 +1,7 @@
 import enum
-from datetime import date
+from datetime import date, datetime
 
-from sqlalchemy import Enum, String
+from sqlalchemy import DateTime, Enum, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -33,6 +33,9 @@ class Patient(Base):
         Enum(Sex, name="sex", values_callable=lambda e: [m.value for m in e])
     )
     date_of_birth: Mapped[date]
+    # Soft delete: set when a patient is deleted; the row is kept. Queries for
+    # active patients must filter on deleted_at IS NULL (see repositories).
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     @property
     def age(self) -> int:
